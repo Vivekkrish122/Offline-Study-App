@@ -1,0 +1,115 @@
+{
+  "name": "Focus Session Rewards Deduplicator & Logger",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "focus-session",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "893c5d80-c081-4be5-a4ee-6b63d9154f8b",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Use n8n's workflow static data to persist processed session IDs\nconst staticData = this.getWorkflowStaticData('global');\nstaticData.notifiedSessions = staticData.notifiedSessions || [];\n\nconst input = this.getInputData()[0].json;\nconst sessionId = input.sessionId;\n\nlet alreadyNotified = false;\nif (staticData.notifiedSessions.includes(sessionId)) {\n  alreadyNotified = true;\n} else {\n  staticData.notifiedSessions.push(sessionId);\n}\n\nreturn {\n  json: {\n    ...input,\n    alreadyNotified\n  }\n};"
+      },
+      "id": "eaefef95-5cb9-4c8d-b003-7b4be2bc2d55",
+      "name": "Check Duplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.alreadyNotified }}",
+              "comparison": "false",
+              "rightValue": ""
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "060d4ef4-1875-4ce1-87bb-a9821815b81a",
+      "name": "If Not Notified",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        540,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = this.getInputData()[0].json;\nconst message = `🔥 Streak ${input.streak} days, +50 coins`;\nconsole.log(`[n8n Notification] ${message} (Session: ${input.sessionId})`);\n\nreturn {\n  json: {\n    message: message,\n    sessionId: input.sessionId,\n    streak: input.streak,\n    coins: input.coins,\n    status: \"logged\"\n  }\n};"
+      },
+      "id": "893d562e-9d22-4467-bc5e-399fa5b53d4f",
+      "name": "Log Notification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Duplicate": {
+      "main": [
+        [
+          {
+            "node": "If Not Notified",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Not Notified": {
+      "main": [
+        [
+          {
+            "node": "Log Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "studentId": "student-1",
+  "coins": 0,
+  "streak": 0,
+  "focusMinutes": 0,
+  "subjects": {
+    "sub-math": { "id": "sub-math", "name": "Mathematics" },
+    "sub-phys": { "id": "sub-phys", "name": "Physics" }
+  },
+  "chapters": {
+    "ch-algebra": { "id": "ch-algebra", "name": "Algebra", "subjectId": "sub-math" },
+    "ch-calculus": { "id": "ch-calculus", "name": "Calculus", "subjectId": "sub-math" },
+    "ch-mechanics": { "id": "ch-mechanics", "name": "Mechanics", "subjectId": "sub-phys" },
+    "ch-electromagnetism": { "id": "ch-electromagnetism", "name": "Electromagnetism", "subjectId": "sub-phys" }
+  },
+  "tasks": {
+    "t-quadratic": { "id": "t-quadratic", "name": "Solve quadratic equations exercise", "chapterId": "ch-algebra", "status": "NOT_STARTED", "version": 1, "deleted": false },
+    "t-complex": { "id": "t-complex", "name": "Review complex numbers notes", "chapterId": "ch-algebra", "status": "NOT_STARTED", "version": 1, "deleted": false },
+    "t-limits": { "id": "t-limits", "name": "Practice limits problems", "chapterId": "ch-calculus", "status": "NOT_STARTED", "version": 1, "deleted": false },
+    "t-derivatives": { "id": "t-derivatives", "name": "Derivatives worksheets", "chapterId": "ch-calculus", "status": "NOT_STARTED", "version": 1, "deleted": false },
+    "t-newton": { "id": "t-newton", "name": "Solve Newton's laws problems", "chapterId": "ch-mechanics", "status": "NOT_STARTED", "version": 1, "deleted": false },
+    "t-kinematics": { "id": "t-kinematics", "name": "Read kinematics chapter", "chapterId": "ch-mechanics", "status": "NOT_STARTED", "version": 1, "deleted": false },
+    "t-coulomb": { "id": "t-coulomb", "name": "Coulomb's law calculations", "chapterId": "ch-electromagnetism", "status": "NOT_STARTED", "version": 1, "deleted": false }
+  },
+  "sessions": {}
+}
